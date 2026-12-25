@@ -3,6 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- LINE 電子名片分享模式零閃現保護：於首幀繪製前隱藏個人介紹網站背景 -->
+  <script>
+    if (/[?&](share=card|liff\.state=[^&]*share(%3D|=)card)/i.test(location.search)) {
+      document.documentElement.classList.add('share-card-mode');
+    }
+  </script>
+  <style>
+    html.share-card-mode, html.share-card-mode body { background: #F4F8F7 !important; overflow: hidden !important; }
+    html.share-card-mode body > *:not(#anan-share-overlay) { display: none !important; }
+  </style>
   <title>林芸安 An An｜暻白淨白中心・電子名片</title>
   <meta name="description" content="林芸安 An An｜暻白淨白中心 Diamond & Nature Smile Center 執行長暨牙齒美白護理師，24年牙科臨床經驗，提供牙齒淨白保養、潔牙衛教、案例分享與常見問題 Q&A。" />
   <meta property="og:type" content="website" />
@@ -1370,5 +1380,7 @@
       });
     })();
   </script>
+  <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <script src="cards/share-card.js"></script>
 </body>
 </html>
