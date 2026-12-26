@@ -1051,18 +1051,39 @@
       const panels = Object.fromEntries(views.map(v => [v, document.getElementById('view-' + v)]));
       const navButtons = document.querySelectorAll('nav [data-view-target]');
 
-      function switchView(target) {
+      function switchView(target, options) {
         if (!panels[target]) return;
+        const opts = options || {};
         views.forEach(v => panels[v].classList.toggle('active', v === target));
         navButtons.forEach(btn => {
           btn.setAttribute('aria-selected', btn.dataset.viewTarget === target ? 'true' : 'false');
         });
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (!opts.skipHash && !window.__ANAN_SHARE_CARD_ACTIVE__) {
+          const nextHash = target === 'home' ? '' : '#' + target;
+          if (window.location.hash !== nextHash) {
+            window.history.replaceState(null, '', window.location.pathname + window.location.search + nextHash);
+          }
+        }
+        if (!opts.skipScroll) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      function syncViewFromUrl(skipScroll) {
+        const params = new URLSearchParams(window.location.search);
+        const queryView = (params.get('view') || '').toLowerCase();
+        const hashView = window.location.hash.replace(/^#/, '').toLowerCase();
+        const initial = views.includes(hashView) ? hashView : (views.includes(queryView) ? queryView : null);
+        if (initial) {
+          switchView(initial, { skipHash: true, skipScroll: Boolean(skipScroll) });
+        }
       }
 
       document.querySelectorAll('[data-view-target]').forEach(el => {
         el.addEventListener('click', () => switchView(el.dataset.viewTarget));
       });
+      window.addEventListener('hashchange', () => syncViewFromUrl(false));
+      syncViewFromUrl(true);
 
       // Toast helper
       const toastEl = document.getElementById('toast');
@@ -1381,6 +1402,6 @@
     })();
   </script>
   <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
-  <script src="cards/share-card.js"></script>
+  <script src="cards/share-card.js?v=20261226v2"></script>
 </body>
 </html>
