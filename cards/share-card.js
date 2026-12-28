@@ -12,9 +12,8 @@
 (function () {
   'use strict';
 
-  // TODO: 完成 LINE Developers 建立 LIFF App 後，將下方替換為真實 LIFF ID
-  const LIFF_ID = 'YOUR_LIFF_ID';
-  const CARD_VERSION = '20261226v2';
+  const LIFF_ID = '2013465351-aDHv9q4h';
+  const CARD_VERSION = '20261228v3';
   const BASE_URL = 'https://ellyteethwhiting.github.io';
   const HAS_LIFF_ID = Boolean(LIFF_ID && LIFF_ID !== 'YOUR_LIFF_ID');
   const SHARE_CARD_LIFF_URL = HAS_LIFF_ID
